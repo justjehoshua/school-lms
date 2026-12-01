@@ -102,3 +102,13 @@ export async function loadAdminCounts(): Promise<AdminCounts> {
   ]);
   return { teachers, students, classes, subjects };
 }
+
+// ---- school settings ----
+export async function getSchool(): Promise<{ id: string; name: string } | null> {
+  const res = await supabase.from('schools').select('id, name').maybeSingle();
+  check(res);
+  return (res.data as { id: string; name: string } | null) ?? null;
+}
+export async function updateSchoolName(id: string, name: string) {
+  check(await supabase.from('schools').update({ name: name.trim() }).eq('id', id));
+}

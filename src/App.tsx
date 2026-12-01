@@ -10,7 +10,6 @@ const LoginPage = lazy(() => import('@/pages/auth/LoginPage'));
 const ForgotPasswordPage = lazy(() => import('@/pages/auth/ForgotPasswordPage'));
 const ResetPasswordPage = lazy(() => import('@/pages/auth/ResetPasswordPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
-const ComingSoonPage = lazy(() => import('@/pages/ComingSoonPage'));
 
 const AdminDashboard = lazy(() => import('@/pages/admin/AdminDashboard'));
 const SubjectsPage = lazy(() => import('@/pages/admin/SubjectsPage'));
@@ -38,6 +37,8 @@ const StudentUpcomingPage = lazy(() => import('@/pages/student/StudentUpcomingPa
 const ExerciseEditorPage = lazy(() => import('@/pages/teacher/ExerciseEditorPage'));
 const StudentExercisesPage = lazy(() => import('@/pages/student/StudentExercisesPage'));
 const ExercisePage = lazy(() => import('@/pages/student/ExercisePage'));
+const StudentProgressPage = lazy(() => import('@/pages/teacher/StudentProgressPage'));
+const AdminLessonsPage = lazy(() => import('@/pages/admin/AdminLessonsPage'));
 const SettingsPage = lazy(() => import('@/pages/SettingsPage'));
 
 function RoleRedirect() {
@@ -45,8 +46,6 @@ function RoleRedirect() {
   if (loading) return <Spinner fullScreen />;
   return <Navigate to={profile ? ROLE_HOME[profile.role] : '/login'} replace />;
 }
-
-const soon = (title: string) => <ComingSoonPage title={title} />;
 
 export default function App() {
   return (
@@ -66,7 +65,7 @@ export default function App() {
             <Route path="teachers" element={<TeachersPage />} />
             <Route path="students" element={<StudentsPage />} />
             <Route path="assignments" element={<AssignmentsPage />} />
-            <Route path="lessons" element={soon('Lessons Overview')} />
+            <Route path="lessons" element={<AdminLessonsPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>
         </Route>
@@ -85,7 +84,7 @@ export default function App() {
             <Route path="lessons/:id/exercise" element={<ExerciseEditorPage />} />
             <Route path="editor" element={<LessonsPage title="Slide Editor" rowTarget="slides" />} />
             <Route path="published" element={<LessonsPage fixedStatus="published" title="Published Lessons" />} />
-            <Route path="progress" element={soon('Student Progress')} />
+            <Route path="progress" element={<StudentProgressPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>
         </Route>

@@ -10,6 +10,9 @@ import { Button } from '@/components/common/Button';
 import { TextField } from '@/components/forms/TextField';
 import { useAuth } from '@/features/auth/AuthContext';
 import { updatePassword, verifyPassword } from '@/services/authService';
+import { getSchool, updateSchoolName } from '@/services/adminService';
+import { useAsyncData } from '@/hooks/useAsyncData';
+import { friendlyError } from '@/lib/errors';
 
 const schema = z.object({
   current: z.string().min(1, 'Enter your current password'),
@@ -18,6 +21,30 @@ const schema = z.object({
 }).refine((v) => v.password === v.confirm, { path: ['confirm'], message: 'Passwords do not match' })
   .refine((v) => v.password !== v.current, { path: ['password'], message: 'Choose a password different from your current one' });
 type Values = z.infer<typeof schema>;
+
+
+function SchoolCard() {
+  const { data, loading, reload } = useAsyncData(getSchool);
+  const [name, setName] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const value = name ?? data?.name ?? '';
+  const save = async () => {
+    if (!data) return;
+    setSaving(true);
+    try { await updateSchoolName(data.id, value); toast.success('School name updated'); setName(null); await reload(); }
+    catch (e) { toast.error(friendlyError(e)); }
+    finally { setSaving(false); }
+  };
+  return (
+    <Card className="p-5 lg:col-span-2">
+      <h2 className="font-semibold text-slate-900">School</h2>
+      <div className="mt-4 flex flex-wrap items-end gap-3">
+        <div className="min-w-[240px] flex-1"><TextField label="School name" value={value} disabled={loading || !data} onChange={(e) => setName(e.target.value)} /></div>
+        <Button loading={saving} disabled={!data || value.trim().length < 2 || value.trim() === data.name} onClick={() => void save()}>Save</Button>
+      </div>
+    </Card>
+  );
+}
 
 export default function SettingsPage() {
   const { profile, session } = useAuth();
@@ -38,6 +65,7 @@ export default function SettingsPage() {
     <>
       <PageHeader title="Settings" description="Your account details and password." />
       <div className="grid gap-6 lg:grid-cols-2">
+        {profile?.role === 'admin' && <SchoolCard />}
         <Card className="p-5">
           <h2 className="font-semibold text-slate-900">Profile</h2>
           <dl className="mt-4 space-y-3 text-sm">

@@ -118,3 +118,13 @@ export async function duplicateLesson(source: Lesson, teacherId: string): Promis
   }
   return newId;
 }
+
+export async function countLessonsByStatus(): Promise<Record<LessonStatus, number>> {
+  const statuses: LessonStatus[] = ['draft', 'scheduled', 'published', 'archived'];
+  const counts = await Promise.all(statuses.map(async (s) => {
+    const res = await supabase.from('lessons').select('id', { count: 'exact', head: true }).eq('status', s);
+    check(res);
+    return (res as unknown as { count: number | null }).count ?? 0;
+  }));
+  return Object.fromEntries(statuses.map((s, i) => [s, counts[i]])) as Record<LessonStatus, number>;
+}
