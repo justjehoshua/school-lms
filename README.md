@@ -1,44 +1,35 @@
 # School LMS
 
-React + TypeScript + Vite + Tailwind + Supabase.
+A learning management system for schools: teachers write lessons as slides and plan schemes of work, students read lessons, resume where they stopped and take exercises, administrators manage people, classes and subjects.
 
-## Stage 1 status
-Scaffold, design primitives, Supabase client, auth (sign in, sign out, password reset),
-role-based route guards, and role dashboards with sidebar navigation.
+Stack: React, TypeScript, Vite, Tailwind CSS, React Router, React Hook Form, Zod, Supabase (Auth, PostgreSQL with Row Level Security, Storage, Edge Functions).
 
-## Run it
+## Run it locally
 ```bash
 npm install
-cp .env.example .env      # add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
+cp .env.example .env     # add your Supabase URL and anon key
 npm run dev
 ```
-Without `.env` the app still loads and shows a setup banner.
+
+## Set up Supabase
+1. Create a project.
+2. In the SQL Editor run `supabase/migrations/001_...sql` to `008_...sql` in order.
+3. Create the first admin: add a user under Authentication, then insert a school and a profile (see `supabase/seed.sql`).
+4. Deploy `supabase/functions/admin-users/index.ts` as an Edge Function named `admin-users`.
+5. Run `supabase/tests/security_checks.sql`, then `select * from run_security_checks();`.
+
+## Scripts
+- `npm run dev` development server
+- `npm run typecheck` TypeScript check
+- `npm run build` production build (runs the type check first)
+
+## Roles
+- **Admin:** accounts, classes, subjects, sessions and terms, assignments, school-wide lesson overview.
+- **Teacher:** schemes of work, lessons, slide editor, exercises, publishing and scheduling, student progress.
+- **Student:** subjects, released lessons as slides with resume, exercises, scheme of work, upcoming topics.
+
+Security is enforced in the database (Row Level Security and server functions), not only in the interface. See `docs/DEPLOYMENT.md` and `docs/SCHOOL-GUIDE.md`.
 
 ## Security notes
-- Only the anon key belongs in the frontend. Never put the service-role key in any `VITE_` variable.
-- Route guards are a UX convenience. Access control is enforced by Row Level Security (Stage 2).
-- Students sign in with a registration number, mapped to `<regno>@VITE_STUDENT_EMAIL_DOMAIN`.
-  Admin provisioning (Stage 3) must create accounts with that same address, from a Supabase Edge
-  Function that holds the service-role key server-side.
-
-## Roadmap
-2. Database migrations, RLS, storage policies
-3. Admin: accounts, classes, subjects, assignments
-4. Live teacher and student dashboards
-5. Schemes of work
-6. Lesson editor and slide editor
-7. Slideshow viewer, publishing and scheduling
-8. Progress and exercises
-9. Tests and deployment
-
-## Stage 2: database (apply in order)
-Supabase dashboard > SQL Editor, run each file from `supabase/migrations/` in order:
-`001_core_schema.sql`, `002_helper_functions.sql`, `003_rls_policies.sql`, `004_exercise_marking.sql`, `005_storage.sql`.
-Then create your first admin with `supabase/seed.sql`. Security checks to run by hand: `supabase/tests.sql`.
-(With the Supabase CLI instead: `supabase link`, then `supabase db push`.)
-
-## Stage 3b: accounts (Edge Function)
-Creating logins needs the service-role key, so it runs on the server in `supabase/functions/admin-users/index.ts`.
-Deploy it from the Supabase dashboard: Edge Functions > Deploy a new function > Via Editor, name it exactly
-`admin-users`, paste the file, Deploy. If you later see "Invalid JWT", open the function's settings and turn off
-"Verify JWT with legacy secret" (the function checks the caller itself).
+- Only the anon key belongs in the frontend. The service-role key lives only inside the Edge Function.
+- Students never receive unreleased lesson content or exercise answer keys.

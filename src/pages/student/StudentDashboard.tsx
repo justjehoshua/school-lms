@@ -10,7 +10,7 @@ import { Spinner } from '@/components/common/Spinner';
 import { SubjectCard } from '@/features/student/SubjectCard';
 import { LessonRow } from '@/features/student/LessonRow';
 import { StatusBadge } from '@/features/student/StatusBadge';
-import { availableLessonIds, isUpcoming, learnStatus, loadStudentData } from '@/features/student/studentData';
+import { availableLessonIds, isUpcoming, loadStudentData } from '@/features/student/studentData';
 import { useAuth } from '@/features/auth/AuthContext';
 import { useAsyncData } from '@/hooks/useAsyncData';
 import { formatDate } from '@/utils/format';
