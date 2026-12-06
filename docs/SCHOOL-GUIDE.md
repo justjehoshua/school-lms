@@ -19,3 +19,12 @@
 - Draft, Scheduled, Published and Archived. Students only ever see Published lessons (or Scheduled lessons whose time has come).
 - A lesson needs at least one slide before it can be published.
 - Archive instead of delete when you may need a lesson again.
+
+## Class chat
+- The chat is **off for every class until a teacher or the administrator opens it** (Class Chat > settings).
+- Text only: no images, no direct messages. Links, email addresses and phone numbers are always blocked.
+- Students appear as "First name + initial". Teachers can read everything, pause the chat, remove messages and mute students.
+- Students can report a message. Reports appear in the teacher's Class Chat page.
+- Removed messages keep a private copy for staff (a safeguarding record). Old messages can be purged with `select chat_purge_old(30);` in the SQL Editor.
+- The administrator sets the blocked words (Class Chat page). Add words that are not acceptable in your school.
+- Agree a chat policy with parents and staff before switching it on.

@@ -1,4 +1,4 @@
-import { BookOpen, BookText, CalendarClock, CheckCircle2, ClipboardList, GraduationCap, ListChecks, Home, LayoutGrid, Library, Presentation, Settings, Users, BarChart3, School, type LucideIcon } from 'lucide-react';
+import { BookOpen, BookText, CalendarClock, CheckCircle2, ClipboardList, GraduationCap, ListChecks, MessageCircle, Home, LayoutGrid, Library, Presentation, Settings, Users, BarChart3, School, type LucideIcon } from 'lucide-react';
 import type { UserRole } from '@/types';
 
 export interface NavItem { label: string; to: string; icon: LucideIcon; end?: boolean }
@@ -14,6 +14,7 @@ export const NAV: Record<UserRole, NavItem[]> = {
     { label: 'Upcoming Topics', to: '/teacher/upcoming', icon: CalendarClock },
     { label: 'Published Lessons', to: '/teacher/published', icon: CheckCircle2 },
     { label: 'Student Progress', to: '/teacher/progress', icon: BarChart3 },
+    { label: 'Class Chat', to: '/teacher/chat', icon: MessageCircle },
     { label: 'Settings', to: '/teacher/settings', icon: Settings },
   ],
   student: [
@@ -21,6 +22,7 @@ export const NAV: Record<UserRole, NavItem[]> = {
     { label: 'Subjects', to: '/student/subjects', icon: Library },
     { label: 'Lessons', to: '/student/lessons', icon: BookOpen },
     { label: 'Exercises', to: '/student/exercises', icon: ListChecks },
+    { label: 'Class Chat', to: '/student/chat', icon: MessageCircle },
     { label: 'Scheme of Work', to: '/student/scheme', icon: ClipboardList },
     { label: 'Upcoming Topics', to: '/student/upcoming', icon: CalendarClock },
     { label: 'Settings', to: '/student/settings', icon: Settings },
@@ -34,6 +36,7 @@ export const NAV: Record<UserRole, NavItem[]> = {
     { label: 'Assignments', to: '/admin/assignments', icon: ClipboardList },
     { label: 'Sessions & Terms', to: '/admin/terms', icon: CalendarClock },
     { label: 'Lessons Overview', to: '/admin/lessons', icon: BookText },
+    { label: 'Class Chat', to: '/admin/chat', icon: MessageCircle },
     { label: 'Settings', to: '/admin/settings', icon: Settings },
   ],
 };

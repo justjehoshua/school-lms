@@ -39,6 +39,9 @@ const StudentExercisesPage = lazy(() => import('@/pages/student/StudentExercises
 const ExercisePage = lazy(() => import('@/pages/student/ExercisePage'));
 const StudentProgressPage = lazy(() => import('@/pages/teacher/StudentProgressPage'));
 const AdminLessonsPage = lazy(() => import('@/pages/admin/AdminLessonsPage'));
+const StudentChatPage = lazy(() => import('@/pages/student/StudentChatPage'));
+const TeacherChatPage = lazy(() => import('@/pages/teacher/TeacherChatPage'));
+const AdminChatPage = lazy(() => import('@/pages/admin/AdminChatPage'));
 const SettingsPage = lazy(() => import('@/pages/SettingsPage'));
 
 function RoleRedirect() {
@@ -66,6 +69,7 @@ export default function App() {
             <Route path="students" element={<StudentsPage />} />
             <Route path="assignments" element={<AssignmentsPage />} />
             <Route path="lessons" element={<AdminLessonsPage />} />
+            <Route path="chat" element={<AdminChatPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>
         </Route>
@@ -85,6 +89,7 @@ export default function App() {
             <Route path="editor" element={<LessonsPage title="Slide Editor" rowTarget="slides" />} />
             <Route path="published" element={<LessonsPage fixedStatus="published" title="Published Lessons" />} />
             <Route path="progress" element={<StudentProgressPage />} />
+            <Route path="chat" element={<TeacherChatPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>
         </Route>
@@ -96,6 +101,7 @@ export default function App() {
             <Route path="lessons" element={<StudentLessonsPage />} />
             <Route path="lessons/:id" element={<LessonViewerPage />} />
             <Route path="exercises" element={<StudentExercisesPage />} />
+            <Route path="chat" element={<StudentChatPage />} />
             <Route path="exercises/:id" element={<ExercisePage />} />
             <Route path="scheme" element={<StudentSchemePage />} />
             <Route path="upcoming" element={<StudentUpcomingPage />} />
