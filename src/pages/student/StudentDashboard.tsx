@@ -10,6 +10,7 @@ import { Spinner } from '@/components/common/Spinner';
 import { SubjectCard } from '@/features/student/SubjectCard';
 import { LessonRow } from '@/features/student/LessonRow';
 import { StatusBadge } from '@/features/student/StatusBadge';
+import { DashboardHighlights } from '@/features/activities/DashboardHighlights';
 import { availableLessonIds, isUpcoming, loadStudentData } from '@/features/student/studentData';
 import { useAuth } from '@/features/auth/AuthContext';
 import { useAsyncData } from '@/hooks/useAsyncData';
@@ -42,6 +43,7 @@ export default function StudentDashboard() {
   return (
     <div className="space-y-8">
       {header}
+      <DashboardHighlights />
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="p-5 lg:col-span-2">
           {resumeLesson ? (

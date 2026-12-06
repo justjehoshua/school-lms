@@ -42,6 +42,10 @@ const AdminLessonsPage = lazy(() => import('@/pages/admin/AdminLessonsPage'));
 const StudentChatPage = lazy(() => import('@/pages/student/StudentChatPage'));
 const TeacherChatPage = lazy(() => import('@/pages/teacher/TeacherChatPage'));
 const AdminChatPage = lazy(() => import('@/pages/admin/AdminChatPage'));
+const StudentNoticesPage = lazy(() => import('@/pages/student/StudentNoticesPage'));
+const StudentActivitiesPage = lazy(() => import('@/pages/student/StudentActivitiesPage'));
+const TeacherNoticesPage = lazy(() => import('@/pages/teacher/TeacherNoticesPage'));
+const AdminNoticesPage = lazy(() => import('@/pages/admin/AdminNoticesPage'));
 const SettingsPage = lazy(() => import('@/pages/SettingsPage'));
 
 function RoleRedirect() {
@@ -70,6 +74,7 @@ export default function App() {
             <Route path="assignments" element={<AssignmentsPage />} />
             <Route path="lessons" element={<AdminLessonsPage />} />
             <Route path="chat" element={<AdminChatPage />} />
+            <Route path="notices" element={<AdminNoticesPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>
         </Route>
@@ -90,6 +95,7 @@ export default function App() {
             <Route path="published" element={<LessonsPage fixedStatus="published" title="Published Lessons" />} />
             <Route path="progress" element={<StudentProgressPage />} />
             <Route path="chat" element={<TeacherChatPage />} />
+            <Route path="notices" element={<TeacherNoticesPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>
         </Route>
@@ -102,6 +108,8 @@ export default function App() {
             <Route path="lessons/:id" element={<LessonViewerPage />} />
             <Route path="exercises" element={<StudentExercisesPage />} />
             <Route path="chat" element={<StudentChatPage />} />
+            <Route path="notices" element={<StudentNoticesPage />} />
+            <Route path="activities" element={<StudentActivitiesPage />} />
             <Route path="exercises/:id" element={<ExercisePage />} />
             <Route path="scheme" element={<StudentSchemePage />} />
             <Route path="upcoming" element={<StudentUpcomingPage />} />

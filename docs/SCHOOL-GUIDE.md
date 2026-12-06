@@ -28,3 +28,8 @@
 - Removed messages keep a private copy for staff (a safeguarding record). Old messages can be purged with `select chat_purge_old(30);` in the SQL Editor.
 - The administrator sets the blocked words (Class Chat page). Add words that are not acceptable in your school.
 - Agree a chat policy with parents and staff before switching it on.
+
+## Notice board, streaks and badges
+- **Notice board:** teachers post to the classes they teach. The administrator can post to the whole school or to any class. Notices can be pinned or set to hide after a date. Students see them on their dashboard and on the Notice Board page.
+- **Streaks:** a student's streak counts consecutive days (UTC) on which they opened a lesson or submitted an exercise. It is recorded by the database, so it cannot be faked.
+- **Badges:** earned automatically from real activity (lessons finished, streak length, active days, exercises). There is no public leaderboard on purpose, so nobody is compared or embarrassed.
