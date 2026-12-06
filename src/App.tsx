@@ -50,6 +50,7 @@ const TeacherFlashcardsPage = lazy(() => import('@/pages/teacher/TeacherFlashcar
 const FlashcardEditorPage = lazy(() => import('@/pages/teacher/FlashcardEditorPage'));
 const StudentFlashcardsPage = lazy(() => import('@/pages/student/StudentFlashcardsPage'));
 const FlashcardStudyPage = lazy(() => import('@/pages/student/FlashcardStudyPage'));
+const AdminAiPage = lazy(() => import('@/pages/admin/AdminAiPage'));
 const SettingsPage = lazy(() => import('@/pages/SettingsPage'));
 
 function RoleRedirect() {
@@ -79,6 +80,7 @@ export default function App() {
             <Route path="lessons" element={<AdminLessonsPage />} />
             <Route path="chat" element={<AdminChatPage />} />
             <Route path="notices" element={<AdminNoticesPage />} />
+            <Route path="ai" element={<AdminAiPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>
         </Route>
