@@ -46,6 +46,10 @@ const StudentNoticesPage = lazy(() => import('@/pages/student/StudentNoticesPage
 const StudentActivitiesPage = lazy(() => import('@/pages/student/StudentActivitiesPage'));
 const TeacherNoticesPage = lazy(() => import('@/pages/teacher/TeacherNoticesPage'));
 const AdminNoticesPage = lazy(() => import('@/pages/admin/AdminNoticesPage'));
+const TeacherFlashcardsPage = lazy(() => import('@/pages/teacher/TeacherFlashcardsPage'));
+const FlashcardEditorPage = lazy(() => import('@/pages/teacher/FlashcardEditorPage'));
+const StudentFlashcardsPage = lazy(() => import('@/pages/student/StudentFlashcardsPage'));
+const FlashcardStudyPage = lazy(() => import('@/pages/student/FlashcardStudyPage'));
 const SettingsPage = lazy(() => import('@/pages/SettingsPage'));
 
 function RoleRedirect() {
@@ -95,6 +99,9 @@ export default function App() {
             <Route path="published" element={<LessonsPage fixedStatus="published" title="Published Lessons" />} />
             <Route path="progress" element={<StudentProgressPage />} />
             <Route path="chat" element={<TeacherChatPage />} />
+            <Route path="flashcards" element={<TeacherFlashcardsPage />} />
+            <Route path="flashcards/new" element={<FlashcardEditorPage />} />
+            <Route path="flashcards/:id" element={<FlashcardEditorPage />} />
             <Route path="notices" element={<TeacherNoticesPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>
@@ -108,6 +115,8 @@ export default function App() {
             <Route path="lessons/:id" element={<LessonViewerPage />} />
             <Route path="exercises" element={<StudentExercisesPage />} />
             <Route path="chat" element={<StudentChatPage />} />
+            <Route path="flashcards" element={<StudentFlashcardsPage />} />
+            <Route path="flashcards/:id" element={<FlashcardStudyPage />} />
             <Route path="notices" element={<StudentNoticesPage />} />
             <Route path="activities" element={<StudentActivitiesPage />} />
             <Route path="exercises/:id" element={<ExercisePage />} />

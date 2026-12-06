@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { CalendarClock, ListChecks, Megaphone, MessageCircle, type LucideIcon } from 'lucide-react';
+import { CalendarClock, Layers, ListChecks, Megaphone, MessageCircle, type LucideIcon } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Card } from '@/components/common/Card';
 import { ErrorState } from '@/components/common/ErrorState';
@@ -12,6 +12,7 @@ import { getMyStats } from '@/services/activityService';
 
 const LINKS: { to: string; label: string; text: string; icon: LucideIcon }[] = [
   { to: '/student/exercises', label: 'Exercises', text: 'Test what you know', icon: ListChecks },
+  { to: '/student/flashcards', label: 'Flashcards', text: 'Practise key ideas', icon: Layers },
   { to: '/student/chat', label: 'Class Chat', text: 'Talk with your class', icon: MessageCircle },
   { to: '/student/notices', label: 'Notice Board', text: 'News and reminders', icon: Megaphone },
   { to: '/student/upcoming', label: 'Upcoming Topics', text: 'See what is next', icon: CalendarClock },
@@ -35,7 +36,7 @@ export default function StudentActivitiesPage() {
             </div>
             <BadgeGrid stats={data} />
             <section aria-labelledby="more-h"><h2 id="more-h" className="mb-3 text-lg font-semibold text-slate-900">Things to do</h2>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{LINKS.map(({ to, label, text, icon: Icon }) => (
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">{LINKS.map(({ to, label, text, icon: Icon }) => (
                 <Link key={to} to={to} className="block rounded-xl"><Card className="h-full p-4 transition-shadow hover:shadow-md"><Icon className="h-6 w-6 text-brand-700" aria-hidden /><p className="mt-2 font-semibold text-slate-900">{label}</p><p className="text-sm text-slate-500">{text}</p></Card></Link>))}</div></section>
           </div>)}
     </>

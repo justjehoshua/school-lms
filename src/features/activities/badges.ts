@@ -1,4 +1,4 @@
-import { BookOpen, Flame, Footprints, GraduationCap, Medal, Rocket, Star, Trophy, Zap, type LucideIcon } from 'lucide-react';
+import { BookOpen, Flame, Footprints, GraduationCap, Layers, Medal, Rocket, Star, Trophy, Zap, type LucideIcon } from 'lucide-react';
 import type { LearningStats } from '@/services/activityService';
 
 export interface BadgeDef { id: string; name: string; description: string; icon: LucideIcon; metric: keyof LearningStats; target: number }
@@ -13,6 +13,7 @@ export const BADGES: BadgeDef[] = [
   { id: 'unstoppable', name: 'Unstoppable', description: 'Learn 14 days in a row', icon: Rocket, metric: 'longest_streak', target: 14 },
   { id: 'regular', name: 'Regular', description: 'Be active on 10 different days', icon: Medal, metric: 'active_days', target: 10 },
   { id: 'quiz-starter', name: 'Quiz Starter', description: 'Submit your first exercise', icon: Star, metric: 'exercises_submitted', target: 1 },
+  { id: 'card-shark', name: 'Card Shark', description: 'Know 25 flashcards', icon: Layers, metric: 'cards_known', target: 25 },
   { id: 'sharp-mind', name: 'Sharp Mind', description: 'Get full marks on 3 exercises', icon: Trophy, metric: 'perfect_scores', target: 3 },
 ];
 

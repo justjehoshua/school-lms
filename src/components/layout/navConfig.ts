@@ -1,4 +1,4 @@
-import { BookOpen, BookText, CalendarClock, CheckCircle2, ClipboardList, GraduationCap, ListChecks, MessageCircle, Megaphone, Trophy, Home, LayoutGrid, Library, Presentation, Settings, Users, BarChart3, School, type LucideIcon } from 'lucide-react';
+import { BookOpen, BookText, CalendarClock, CheckCircle2, ClipboardList, GraduationCap, ListChecks, MessageCircle, Megaphone, Trophy, Layers, Home, LayoutGrid, Library, Presentation, Settings, Users, BarChart3, School, type LucideIcon } from 'lucide-react';
 import type { UserRole } from '@/types';
 
 export interface NavItem { label: string; to: string; icon: LucideIcon; end?: boolean }
@@ -14,6 +14,7 @@ export const NAV: Record<UserRole, NavItem[]> = {
     { label: 'Upcoming Topics', to: '/teacher/upcoming', icon: CalendarClock },
     { label: 'Published Lessons', to: '/teacher/published', icon: CheckCircle2 },
     { label: 'Student Progress', to: '/teacher/progress', icon: BarChart3 },
+    { label: 'Flashcards', to: '/teacher/flashcards', icon: Layers },
     { label: 'Class Chat', to: '/teacher/chat', icon: MessageCircle },
     { label: 'Notice Board', to: '/teacher/notices', icon: Megaphone },
     { label: 'Settings', to: '/teacher/settings', icon: Settings },
@@ -23,6 +24,7 @@ export const NAV: Record<UserRole, NavItem[]> = {
     { label: 'Subjects', to: '/student/subjects', icon: Library },
     { label: 'Lessons', to: '/student/lessons', icon: BookOpen },
     { label: 'Exercises', to: '/student/exercises', icon: ListChecks },
+    { label: 'Flashcards', to: '/student/flashcards', icon: Layers },
     { label: 'Class Chat', to: '/student/chat', icon: MessageCircle },
     { label: 'Notice Board', to: '/student/notices', icon: Megaphone },
     { label: 'Activities', to: '/student/activities', icon: Trophy },
